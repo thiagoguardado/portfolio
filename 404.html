@@ -1,1 +1,26 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.14"><meta name="theme-color" content="#111210"><title>Page not found | Thiago Guardado Beltran</title><meta name="description" content="Software developer with a background in Physics Engineering. Explore my work across web applications, interfaces, and multiplayer systems."><link rel="icon" href="/graphics/favicon.png" type="image/png"><meta name="robots" content="noindex"><link rel="stylesheet" href="/_astro/BaseLayout.Dd7Z7MnD.css"></head> <body> <a class="skip-link" href="#main">Skip to content</a> <header class="site-header shell"> <a class="brand" href="/" aria-label="Thiago Guardado Beltran · Home"> <span class="brand-mark" aria-hidden="true">TG</span> <span class="brand-name">Thiago Guardado</span> </a> <nav class="site-nav" aria-label="Main navigation"> <a href="/projects/">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a> </nav> <nav class="language-nav" aria-label="Language"> <a href="/" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a> </nav> </header> <main class="shell site-main" id="main" tabindex="-1">  <div class="page-heading"> <h1>Page not found<span class="accent">.</span></h1> <p>This link may have moved. Browse the projects or return to the homepage.</p> <div class="actions"> <a class="btn" href="/projects/">View all projects</a> <a class="btn btn-alt" href="/">Home</a> </div> </div>  </main> <footer class="shell site-footer"> <div> <a class="footer-name" href="/">Thiago Guardado Beltran</a> <p>Software Developer</p> </div> <nav class="profile-links" aria-label="Contact and profiles"> <a href="https://www.linkedin.com/in/thiagoguardado">LinkedIn</a><a href="https://github.com/thiagoguardado">GitHub</a><a href="https://thiagoguardado.itch.io/">itch.io</a> </nav> </footer> </body> </html>
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.14"><meta name="theme-color" content="#111210"><title>Page not found | Thiago Guardado Beltran</title><meta name="description" content="Software developer with a background in Physics Engineering. Explore my work across web applications, interfaces, and multiplayer systems."><link rel="icon" href="/graphics/favicon.png" type="image/png"><script>
+      // Register before the browser takes the first snapshot of a new document.
+      (() => {
+        const path = (url) => new URL(url, location.href).pathname.replace(/\/$/, "");
+
+        function shareCover(transition, activation) {
+          const from = activation?.from?.url;
+          const to = activation?.entry?.url;
+          if (!transition || !from || !to) return;
+
+          const projects = [path(from), path(to)].filter((route) => /\/projects\/[^/]+$/.test(route));
+          if (projects.length !== 1) return;
+          const cover = [...document.querySelectorAll("[data-project-media]")]
+            .find((media) => path(media.dataset.projectMedia) === projects[0] && media.getClientRects().length);
+          if (!cover) return;
+
+          cover.style.viewTransitionName = "project-cover";
+          const clear = () => cover.style.removeProperty("view-transition-name");
+          transition.finished.then(clear, clear);
+        }
+
+        window.addEventListener("pageswap", (event) => shareCover(event.viewTransition, event.activation));
+        const navigation = /** @type {Window & { navigation?: { activation?: NavigationActivation } }} */ (window).navigation;
+        window.addEventListener("pagereveal", (event) => shareCover(event.viewTransition, navigation?.activation));
+      })();
+    </script><meta name="robots" content="noindex"><link rel="stylesheet" href="/_astro/BaseLayout.CqB5bFQM.css"></head> <body> <a class="skip-link" href="#main">Skip to content</a> <header class="site-header shell"> <a class="brand" href="/" aria-label="Thiago Guardado Beltran · Home"> <span class="brand-mark" aria-hidden="true">TG</span> <span class="brand-name">Thiago Guardado</span> </a> <nav class="site-nav" aria-label="Main navigation"> <a href="/projects/">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a> </nav> <nav class="language-nav" aria-label="Language"> <a href="/" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a> </nav> </header> <main class="shell site-main" id="main" tabindex="-1">  <div class="page-heading"> <h1>Page not found<span class="accent">.</span></h1> <p>This link may have moved. Browse the projects or return to the homepage.</p> <div class="actions"> <a class="btn" href="/projects/">View all projects</a> <a class="btn btn-alt" href="/">Home</a> </div> </div>  </main> <footer class="shell site-footer"> <div> <a class="footer-name" href="/">Thiago Guardado Beltran</a> <p>Software Developer</p> </div> <nav class="profile-links" aria-label="Contact and profiles"> <a href="https://www.linkedin.com/in/thiagoguardado">LinkedIn</a><a href="https://github.com/thiagoguardado">GitHub</a><a href="https://thiagoguardado.itch.io/">itch.io</a> </nav> </footer> </body> </html>
